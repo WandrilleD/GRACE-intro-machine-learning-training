@@ -8,7 +8,7 @@ grid_param = [
                  "classifier__weights": ['uniform','distance']
                  },
                 {"classifier": [LogisticRegression(n_jobs=1,class_weight='balanced', solver='liblinear')],
-                 "classifier__penalty": ['l2','l1'],
+                 "classifier__l1_ratio": [0.0,1.0],
                  "classifier__C": np.logspace(-2, 2, 10)
                  },
                 {"classifier": [svm.SVC(class_weight='balanced', probability=True, kernel='linear')],
@@ -56,7 +56,7 @@ grid_param = [
                  "classifier__weights": ['uniform','distance']
                  },
                 {"classifier": [LogisticRegression(n_jobs=1,class_weight='balanced', solver='liblinear')],
-                 "classifier__penalty": ['l2','l1'],
+                 "classifier__l1_ratio": [0.0,1.0],
                  "classifier__C": np.logspace(-2, 2, 10)
                  },
                 {"classifier": [svm.SVC(class_weight='balanced', probability=True, kernel='linear')],
@@ -91,9 +91,9 @@ print("Model accuracy:",gridsearch_c_pca.best_score_)
 y_pred_test_c=best_model_c_pca.predict(X_cancer_test)
 
 bestC = best_model_C.best_params_['classifier__C']
-bestPenalty = best_model_C.best_params_['classifier__penalty']
+bestL1_ratio = best_model_C.best_params_['classifier__l1_ratio']
 
-plotTitle = 'logistic regression: {} penalty ; C: {:.1e}\n Accuracy: {:.3f}'.format(bestPenalty,
+plotTitle = 'logistic regression: {} l1_ratio ; C: {:.1e}\n Accuracy: {:.3f}'.format(bestL1_ratio,
                                                                          bestC,
                                                                          accuracy_score(y_cancer_test,y_pred_test_c) )
 

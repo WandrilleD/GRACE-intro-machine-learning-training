@@ -9,7 +9,7 @@ accuracies = []
 
 for C in np.logspace(-4,1,100):
 
-    lr = LogisticRegression( penalty = 'l2' , C = C  , solver='liblinear')
+    lr = LogisticRegression( l1_ratio = 0.0 , C = C  , solver='liblinear')
     lr.fit(X_train_norm , y_train)
     
     logCs.append(np.log10(C))

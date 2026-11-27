@@ -4,7 +4,7 @@ pipeline_lr=Pipeline([('scalar',StandardScaler()),
 
 
 grid_values = {'model__C': np.logspace(-5,2,200),
-               'model__penalty': ['l1','l2'] }
+               'model__l1_ratio': [0.0,1.0] }
 # define the hyperparameters you want to test
 # with the range over which you want it to be tested.
 

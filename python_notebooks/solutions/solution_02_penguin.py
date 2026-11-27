@@ -7,7 +7,7 @@ grid_param = [
                  "classifier__weights": ['uniform','distance']
                  },
                 {"classifier": [LogisticRegression(n_jobs=1,class_weight='balanced', solver='liblinear')],
-                 "classifier__penalty": ['l2','l1'],
+                 "classifier__l1_ratio": [0.0,1.0],
                  "classifier__C": np.logspace(-2, 2, 10)
                  },
                 {"classifier": [svm.SVC(class_weight='balanced', probability=True, kernel='linear')],

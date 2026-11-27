@@ -51,7 +51,7 @@ pipeline_lr=Pipeline([('scalar',StandardScaler()),
                       ('model',LogisticRegression(solver='liblinear',
                                                   n_jobs=1)  )])
 grid_values = {'model__C': np.logspace(-2,2,100),
-               'model__penalty': ['l1','l2'] 
+               'model__l1_ratio': [0.0,1.0] 
               }
 grid_LR = GridSearchCV( pipeline_lr,
                            param_grid = grid_values,
